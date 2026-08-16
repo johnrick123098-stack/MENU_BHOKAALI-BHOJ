@@ -124,24 +124,10 @@ export default function OrderReview({ onBack, onWhatsAppOrderSent }) {
           <span className="col-span-2 font-bold text-stone-900">{customer.phoneNumber || customer.phone}</span>
         </div>
 
-        {customer.houseNumber && (
-          <div className="grid grid-cols-3 gap-1">
-            <span className="text-stone-500 font-semibold">House / Flat:</span>
-            <span className="col-span-2 font-medium text-stone-800">{customer.houseNumber}</span>
-          </div>
-        )}
-
         {customer.buildingName && (
           <div className="grid grid-cols-3 gap-1">
             <span className="text-stone-500 font-semibold">Building:</span>
             <span className="col-span-2 font-medium text-stone-800">{customer.buildingName}</span>
-          </div>
-        )}
-
-        {customer.floor && (
-          <div className="grid grid-cols-3 gap-1">
-            <span className="text-stone-500 font-semibold">Floor:</span>
-            <span className="col-span-2 font-medium text-stone-800">{customer.floor}</span>
           </div>
         )}
 

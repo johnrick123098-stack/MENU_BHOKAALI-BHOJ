@@ -11,9 +11,7 @@ export function formatCustomerAddressString(customer) {
   
   // If structured fields exist
   const parts = [];
-  if (customer.houseNumber) parts.push(customer.houseNumber);
   if (customer.buildingName) parts.push(customer.buildingName);
-  if (customer.floor) parts.push(`Floor ${customer.floor}`);
   if (customer.area) parts.push(customer.area);
   if (customer.landmark) parts.push(`Near ${customer.landmark}`);
   if (customer.pincode) parts.push(`Pincode: ${customer.pincode}`);
@@ -62,10 +60,8 @@ export function createWhatsAppMessage(cart, customer) {
 
   // ── Address block ─────────────────────────────────────────────────────────
   let addressLines = [];
-  if (customer.houseNumber || customer.buildingName || customer.area) {
-    if (customer.houseNumber) addressLines.push(`House/Flat: ${customer.houseNumber}`);
+  if (customer.buildingName || customer.area) {
     if (customer.buildingName) addressLines.push(`Building/Apt: ${customer.buildingName}`);
-    if (customer.floor) addressLines.push(`Floor: ${customer.floor}`);
     if (customer.area) addressLines.push(`Area/Locality: ${customer.area}`);
     if (customer.landmark) addressLines.push(`Landmark: ${customer.landmark}`);
     if (customer.pincode) addressLines.push(`Pincode: ${customer.pincode}`);

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   User, Phone, MapPin, FileText, ArrowLeft, ArrowRight,
   AlertCircle, LocateFixed, Loader2, CheckCircle2,
-  Navigation, XCircle, Hash, Building2, Home, Layers, Compass, Sparkles, RefreshCw
+  Navigation, XCircle, Hash, Building2, Compass, Sparkles
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import {
@@ -38,11 +38,9 @@ export default function CheckoutForm({ onBack, onContinue }) {
   const [formData, setFormData] = useState({
     fullName: customer.fullName || customer.name || '',
     phoneNumber: customer.phoneNumber || customer.phone || '',
-    houseNumber: customer.houseNumber || '',
     buildingName: customer.buildingName || '',
     area: customer.area || '',
     landmark: customer.landmark || '',
-    floor: customer.floor || '',
     pincode: customer.pincode || '',
     specialInstructions: customer.specialInstructions || customer.instructions || '',
     
@@ -146,7 +144,7 @@ export default function CheckoutForm({ onBack, onContinue }) {
           outOfRange: !distInfo.allowed,
         }));
 
-        setErrors((prev) => ({ ...prev, pincode: null, houseNumber: null, buildingName: null, area: null }));
+        setErrors((prev) => ({ ...prev, pincode: null, buildingName: null, area: null }));
         setGpsState('success');
       },
       (err) => {
@@ -169,11 +167,9 @@ export default function CheckoutForm({ onBack, onContinue }) {
       ...prev,
       fullName: savedProfileFound.fullName || prev.fullName,
       phoneNumber: savedProfileFound.phoneNumber || prev.phoneNumber,
-      houseNumber: savedProfileFound.houseNumber || prev.houseNumber,
       buildingName: savedProfileFound.buildingName || prev.buildingName,
       area: savedProfileFound.area || prev.area,
       landmark: savedProfileFound.landmark || prev.landmark,
-      floor: savedProfileFound.floor || prev.floor,
       pincode: savedProfileFound.pincode || prev.pincode,
       specialInstructions: savedProfileFound.specialInstructions || prev.specialInstructions,
       coords: savedProfileFound.latitude && savedProfileFound.longitude ? { lat: savedProfileFound.latitude, lng: savedProfileFound.longitude } : prev.coords,
@@ -210,10 +206,6 @@ export default function CheckoutForm({ onBack, onContinue }) {
       newErrors.phoneNumber = 'Please enter your phone number.';
     } else if (cleanPhone.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone)) {
       newErrors.phoneNumber = 'Please enter a valid 10-digit mobile number.';
-    }
-
-    if (!formData.houseNumber.trim()) {
-      newErrors.houseNumber = 'House / Flat / Shop No. is required.';
     }
 
     if (!formData.buildingName.trim()) {
@@ -254,11 +246,9 @@ export default function CheckoutForm({ onBack, onContinue }) {
         fullName: formData.fullName.trim(),
         phone: formData.phoneNumber.trim(),
         phoneNumber: formData.phoneNumber.trim(),
-        houseNumber: formData.houseNumber.trim(),
         buildingName: formData.buildingName.trim(),
         area: formData.area.trim(),
         landmark: formData.landmark.trim(),
-        floor: formData.floor.trim(),
         pincode: formData.pincode.trim(),
         address: formattedAddress,
         instructions: formData.specialInstructions.trim(),
@@ -372,7 +362,7 @@ export default function CheckoutForm({ onBack, onContinue }) {
             <div>
               <p className="font-bold text-stone-900">Saved delivery details found</p>
               <p className="text-stone-600 text-[11px] mt-0.5">
-                We found a saved address profile for <strong>{savedProfileFound.phoneNumber}</strong> on this device ({savedProfileFound.houseNumber}, {savedProfileFound.buildingName}).
+                We found a saved address profile for <strong>{savedProfileFound.phoneNumber}</strong> on this device ({savedProfileFound.buildingName}, {savedProfileFound.area}).
               </p>
             </div>
           </div>
@@ -468,56 +458,29 @@ export default function CheckoutForm({ onBack, onContinue }) {
         </div>
       </div>
 
-      {/* House / Flat / Shop No. */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="space-y-1">
-          <label className="block text-xs font-bold text-stone-800 uppercase tracking-wider flex items-center gap-1.5">
-            <Home className="w-3.5 h-3.5 text-orange-700" />
-            House / Flat / Shop No. <span className="text-rose-600">*</span>
-          </label>
-          <input
-            type="text"
-            value={formData.houseNumber}
-            onChange={(e) => handleChange('houseNumber', e.target.value)}
-            placeholder="e.g. Flat 302, House 17"
-            className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all outline-none ${
-              errors.houseNumber
-                ? 'border-rose-500 bg-rose-50/30 focus:ring-2 focus:ring-rose-200'
-                : 'border-stone-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-100 bg-white'
-            }`}
-          />
-          {errors.houseNumber && (
-            <p className="text-xs text-rose-600 flex items-center gap-1 mt-1 font-medium">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{errors.houseNumber}</span>
-            </p>
-          )}
-        </div>
-
-        {/* Building / Apartment Name */}
-        <div className="space-y-1">
-          <label className="block text-xs font-bold text-stone-800 uppercase tracking-wider flex items-center gap-1.5">
-            <Building2 className="w-3.5 h-3.5 text-orange-700" />
-            Building / Apartment Name <span className="text-rose-600">*</span>
-          </label>
-          <input
-            type="text"
-            value={formData.buildingName}
-            onChange={(e) => handleChange('buildingName', e.target.value)}
-            placeholder="e.g. ABC Heights, Galaxy Apts"
-            className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all outline-none ${
-              errors.buildingName
-                ? 'border-rose-500 bg-rose-50/30 focus:ring-2 focus:ring-rose-200'
-                : 'border-stone-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-100 bg-white'
-            }`}
-          />
-          {errors.buildingName && (
-            <p className="text-xs text-rose-600 flex items-center gap-1 mt-1 font-medium">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{errors.buildingName}</span>
-            </p>
-          )}
-        </div>
+      {/* Building / Apartment Name */}
+      <div className="space-y-1">
+        <label className="block text-xs font-bold text-stone-800 uppercase tracking-wider flex items-center gap-1.5">
+          <Building2 className="w-3.5 h-3.5 text-orange-700" />
+          Building / Apartment Name <span className="text-rose-600">*</span>
+        </label>
+        <input
+          type="text"
+          value={formData.buildingName}
+          onChange={(e) => handleChange('buildingName', e.target.value)}
+          placeholder="e.g. Flat 302, ABC Heights, Galaxy Apts"
+          className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all outline-none ${
+            errors.buildingName
+              ? 'border-rose-500 bg-rose-50/30 focus:ring-2 focus:ring-rose-200'
+              : 'border-stone-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-100 bg-white'
+          }`}
+        />
+        {errors.buildingName && (
+          <p className="text-xs text-rose-600 flex items-center gap-1 mt-1 font-medium">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <span>{errors.buildingName}</span>
+          </p>
+        )}
       </div>
 
       {/* Area / Locality */}
@@ -545,35 +508,19 @@ export default function CheckoutForm({ onBack, onContinue }) {
         )}
       </div>
 
-      {/* Floor & Landmark */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="space-y-1">
-          <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-stone-500" />
-            Floor <span className="text-stone-400 font-normal lowercase">(optional)</span>
-          </label>
-          <input
-            type="text"
-            value={formData.floor}
-            onChange={(e) => handleChange('floor', e.target.value)}
-            placeholder="e.g. 3rd Floor, Ground"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-100 bg-white text-sm outline-none transition-all"
-          />
-        </div>
-
-        <div className="space-y-1">
-          <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
-            <Navigation className="w-3.5 h-3.5 text-stone-500" />
-            Landmark <span className="text-stone-400 font-normal lowercase">(optional)</span>
-          </label>
-          <input
-            type="text"
-            value={formData.landmark}
-            onChange={(e) => handleChange('landmark', e.target.value)}
-            placeholder="e.g. Near Main Market, Behind School"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-100 bg-white text-sm outline-none transition-all"
-          />
-        </div>
+      {/* Landmark (optional) */}
+      <div className="space-y-1">
+        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
+          <Navigation className="w-3.5 h-3.5 text-stone-500" />
+          Landmark <span className="text-stone-400 font-normal lowercase">(optional)</span>
+        </label>
+        <input
+          type="text"
+          value={formData.landmark}
+          onChange={(e) => handleChange('landmark', e.target.value)}
+          placeholder="e.g. Near Main Market, Behind School"
+          className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-100 bg-white text-sm outline-none transition-all"
+        />
       </div>
 
       {/* Pincode Field */}
